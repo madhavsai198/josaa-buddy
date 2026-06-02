@@ -1,10 +1,14 @@
 {
   "name": "josaa-buddy",
   "version": "1.0.0",
-  "description": "",
+  "description": "JoSAA AI Counsellor Workspace",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "start:backend": "npm start --prefix backend"
   },
   "repository": {
     "type": "git",
@@ -13,9 +17,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/madhavsai198/josaa-buddy/issues"
-  },
-  "homepage": "https://github.com/madhavsai198/josaa-buddy#readme"
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
 }

@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --color-brand-50: #f0f7ff;
+  --color-brand-100: #e0effe;
+  --color-brand-200: #bae2fd;
+  --color-brand-300: #7cc8fc;
+  --color-brand-400: #38a9fa;
+  --color-brand-500: #0e8eed;
+  --color-brand-600: #0270c9;
+  --color-brand-700: #0359a3;
+  --color-brand-800: #074c86;
+  --color-brand-900: #0c406e;
+  --color-brand-950: #082949;
+
+  --color-navy-50: #f4f6fa;
+  --color-navy-100: #e8ecf5;
+  --color-navy-200: #cbd5e9;
+  --color-navy-300: #9fb2d8;
+  --color-navy-400: #6c88c2;
+  --color-navy-500: #4763a6;
+  --color-navy-600: #364b85;
+  --color-navy-700: #2d3c6c;
+  --color-navy-800: #27335a;
+  --color-navy-900: #232c4d;
+  --color-navy-950: #151a30;
+
+  --color-darkBg: #090D1A;
+  --color-darkCard: #11182C;
+  --color-darkBorder: #1E2943;
+
+  --font-sans: 'Outfit', 'Inter', 'sans-serif';
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+
+  .dark & {
+    background: rgba(17, 24, 44, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+@utility glass-premium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+
+  .dark & {
+    background: linear-gradient(135deg, rgba(17, 24, 44, 0.8), rgba(9, 13, 26, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+}
+
+body {
+  @apply bg-[#f8fafc] text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300;
+}
+
+body.dark {
+  @apply bg-darkBg text-slate-100;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full border-2 border-transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full border-2 border-transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-700;
+}
