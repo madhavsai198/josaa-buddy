@@ -1,0 +1,21 @@
+{
+  "name": "josaa-buddy",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madhavsai198/josaa-buddy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/madhavsai198/josaa-buddy/issues"
+  },
+  "homepage": "https://github.com/madhavsai198/josaa-buddy#readme"
+}
