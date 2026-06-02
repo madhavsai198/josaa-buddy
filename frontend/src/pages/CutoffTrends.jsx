@@ -308,7 +308,7 @@ const CutoffTrends = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
               {/* Chart & Table Card (Spans 2 columns) */}
-              <div className="lg:col-span-2 space-y-6">
+              <div className="lg:col-span-2 space-y-6 min-w-0">
                 
                 {/* Visual Chart */}
                 <div className="p-6 rounded-2xl border border-slate-200/80 dark:border-darkBorder/60 bg-white dark:bg-darkCard shadow-sm space-y-4">

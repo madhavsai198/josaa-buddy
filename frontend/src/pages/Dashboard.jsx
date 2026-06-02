@@ -103,7 +103,7 @@ const Dashboard = () => {
       crlRank: parseInt(profileData.crlRank, 10),
       jeeMainRank: profileData.jeeMainRank ? parseInt(profileData.jeeMainRank, 10) : undefined,
       jeeAdvancedRank: profileData.jeeAdvancedRank ? parseInt(profileData.jeeAdvancedRank, 10) : undefined,
-      categoryRank: profileData.categoryRank ? parseInt(profileData.categoryRank, 10) : undefined,
+      categoryRank: profileData.category !== 'OPEN' && profileData.categoryRank ? parseInt(profileData.categoryRank, 10) : null,
     };
 
     // Logical check: Category Rank must be less than CRL Rank
@@ -212,6 +212,12 @@ const Dashboard = () => {
             {message && (
               <div className="p-3 mb-4 text-xs text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20 dark:text-emerald-400 rounded-lg border border-emerald-100 dark:border-emerald-900/30">
                 {message}
+              </div>
+            )}
+            
+            {errorMsg && (
+              <div className="p-3 mb-4 text-xs text-red-600 bg-red-50 dark:bg-red-950/20 dark:text-red-400 rounded-lg border border-red-100 dark:border-red-900/30">
+                {errorMsg}
               </div>
             )}
 
@@ -390,7 +396,7 @@ const Dashboard = () => {
         </div>
 
         {/* Middle & Right: Trend Analysis & Saved Predictions */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-6 min-w-0">
           {/* Trend Analysis */}
           <div className="p-6 rounded-2xl border border-slate-200/80 dark:border-darkBorder/60 bg-white dark:bg-darkCard shadow-md">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center space-x-2 mb-4">

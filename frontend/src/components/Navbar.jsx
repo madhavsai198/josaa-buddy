@@ -35,7 +35,6 @@ const Navbar = () => {
     { name: 'Dashboard', path: '/dashboard' },
     { name: 'Predictor', path: '/predictor' },
     { name: 'Cutoff Trends', path: '/trends' },
-    { name: 'AI Counsellor', path: '/counsellor' },
     { name: 'Choice Filling', path: '/choice-filling' },
     { name: 'Compare', path: '/compare' },
     { name: 'Learning Hub', path: '/learning-hub' },
@@ -136,70 +135,89 @@ const Navbar = () => {
             )}
 
             {/* Mobile Menu Button */}
-            {user && (
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-darkBorder/50 transition-colors focus:outline-none"
-              >
-                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            )}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-darkBorder/50 transition-colors focus:outline-none"
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      {user && mobileMenuOpen && (
+      {mobileMenuOpen && (
         <div className="md:hidden border-t border-slate-200 dark:border-darkBorder bg-white/95 dark:bg-darkBg/95 backdrop-blur-lg px-4 pt-2 pb-4 space-y-1 shadow-lg animate-fadeIn">
-          {navLinks.map((link) => {
-            const isActive = location.pathname === link.path;
-            return (
-              <Link
-                key={link.name}
-                to={link.path}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 rounded-lg text-base font-medium transition-all ${
-                  isActive
-                    ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-darkBorder/50'
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-          
-          {user.role === 'admin' && user.email?.toLowerCase().trim() === ADMIN_EMAIL && (
-            <Link
-              to="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-base font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20"
-            >
-              Admin Panel
-            </Link>
-          )}
+          {user ? (
+            <>
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.path;
+                return (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block px-3 py-2 rounded-lg text-base font-medium transition-all ${
+                      isActive
+                        ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-darkBorder/50'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+              
+              {user.role === 'admin' && user.email?.toLowerCase().trim() === ADMIN_EMAIL && (
+                <Link
+                  to="/admin"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg text-base font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20"
+                >
+                  Admin Panel
+                </Link>
+              )}
 
-          <div className="pt-4 border-t border-slate-200 dark:border-darkBorder mt-4">
-            <div className="flex items-center space-x-3 px-3 py-2">
-              <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-brand-500 to-indigo-600 text-white flex items-center justify-center font-bold text-sm">
-                {user.name.charAt(0).toUpperCase()}
+              <div className="pt-4 border-t border-slate-200 dark:border-darkBorder mt-4">
+                <div className="flex items-center space-x-3 px-3 py-2">
+                  <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-brand-500 to-indigo-600 text-white flex items-center justify-center font-bold text-sm">
+                    {user.name.charAt(0).toUpperCase()}
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">{user.name}</span>
+                    <span className="text-xs text-slate-400">{user.email}</span>
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleLogout();
+                  }}
+                  className="w-full text-left flex items-center space-x-2 px-3 py-2 rounded-lg text-red-600 dark:text-red-400 hover:bg-slate-50 dark:hover:bg-darkBorder/30"
+                >
+                  <LogOut size={16} />
+                  <span>Log Out</span>
+                </button>
               </div>
-              <div className="flex flex-col">
-                <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">{user.name}</span>
-                <span className="text-xs text-slate-400">{user.email}</span>
-              </div>
+            </>
+          ) : (
+            <div className="pt-2 pb-3 space-y-2">
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-center px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-brand-600 transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-center px-4 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-brand-600 to-indigo-600 text-white shadow-md transition-all"
+              >
+                Create Account
+              </Link>
             </div>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleLogout();
-              }}
-              className="w-full text-left flex items-center space-x-2 px-3 py-2 rounded-lg text-red-600 dark:text-red-400 hover:bg-slate-50 dark:hover:bg-darkBorder/30"
-            >
-              <LogOut size={16} />
-              <span>Log Out</span>
-            </button>
-          </div>
+          )}
         </div>
       )}
     </nav>

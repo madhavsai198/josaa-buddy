@@ -50,7 +50,7 @@ async function callGemini(systemPrompt, userPrompt, retries = 4, backoffMs = 800
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       const model = genAI.getGenerativeModel({ 
-        model: "gemini-1.5-flash",   // 1,500 req/day free tier — separate quota from 2.0/2.5
+        model: "gemini-1.5-flash-latest",   // Use -latest suffix to avoid 404s on v1beta endpoint
         systemInstruction: systemPrompt
       });
 

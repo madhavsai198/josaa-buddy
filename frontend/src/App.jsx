@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import FloatingCounsellor from './components/FloatingCounsellor';
 
 // Import Pages
 import Login from './pages/Login';
@@ -18,13 +19,25 @@ import AdminDashboard from './pages/AdminDashboard';
 import CutoffTrends from './pages/CutoffTrends';
 import Onboarding from './pages/Onboarding';
 
-// Landing Page / Home Redirector
-const Home = () => {
-  const { user } = useAuth();
+import Landing from './pages/Landing';
+
+// Route Guard for Public Routes (Redirects authenticated users away)
+const PublicRoute = ({ children }) => {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-darkBg text-slate-400">
+        <div className="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
   if (user) {
     return <Navigate to="/dashboard" replace />;
   }
-  return <Navigate to="/login" replace />;
+
+  return children;
 };
 
 // Route Guard for Authenticated Users
@@ -83,9 +96,17 @@ function App() {
           <main className="flex-grow">
             <Routes>
               {/* Public Routes */}
-              <Route path="/" element={<Home />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
+              <Route path="/" element={<Landing />} />
+              <Route path="/login" element={
+                <PublicRoute>
+                  <Login />
+                </PublicRoute>
+              } />
+              <Route path="/signup" element={
+                <PublicRoute>
+                  <Signup />
+                </PublicRoute>
+              } />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password/:token" element={<ResetPassword />} />
 
@@ -143,6 +164,9 @@ function App() {
             </Routes>
           </main>
           
+          {/* Global Floating Action Button */}
+          <FloatingCounsellor />
+
           {/* Footer (Hidden in print) */}
           <footer className="border-t border-slate-200 dark:border-darkBorder/40 bg-white/70 dark:bg-darkCard/70 py-6 print:hidden">
             <div className="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">

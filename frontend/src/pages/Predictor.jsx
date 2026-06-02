@@ -432,7 +432,7 @@ const Predictor = () => {
         </div>
 
         {/* Right Side: Results */}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="lg:col-span-3 space-y-6 min-w-0">
           {successMsg && (
             <div className="p-3 text-xs text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20 dark:text-emerald-400 rounded-lg border border-emerald-100 dark:border-emerald-900/30">
               {successMsg}
