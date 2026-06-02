@@ -16,6 +16,7 @@ import LearningHub from './pages/LearningHub';
 import Counsellor from './pages/Counsellor';
 import AdminDashboard from './pages/AdminDashboard';
 import CutoffTrends from './pages/CutoffTrends';
+import Onboarding from './pages/Onboarding';
 
 // Landing Page / Home Redirector
 const Home = () => {
@@ -40,6 +41,11 @@ const ProtectedRoute = ({ children }) => {
 
   if (!user) {
     return <Navigate to="/login" replace />;
+  }
+
+  // Force onboarding if crlRank is 999999
+  if (user.crlRank === 999999 && window.location.pathname !== '/onboarding') {
+    return <Navigate to="/onboarding" replace />;
   }
 
   return children;
@@ -117,6 +123,11 @@ function App() {
               <Route path="/counsellor" element={
                 <ProtectedRoute>
                   <Counsellor />
+                </ProtectedRoute>
+              } />
+              <Route path="/onboarding" element={
+                <ProtectedRoute>
+                  <Onboarding />
                 </ProtectedRoute>
               } />
 

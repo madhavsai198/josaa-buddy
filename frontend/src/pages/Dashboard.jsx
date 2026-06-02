@@ -218,6 +218,17 @@ const Dashboard = () => {
             {isEditing ? (
               <form onSubmit={handleUpdate} className="space-y-4">
                 <div className="space-y-1">
+                  <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    value={profileData.name}
+                    onChange={handleChange}
+                    className="block w-full px-3 py-2 border border-slate-200 dark:border-darkBorder rounded-lg bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white"
+                  />
+                </div>
+                <div className="space-y-1">
                   <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">CRL Rank</label>
                   <input
                     type="number"
@@ -292,6 +303,33 @@ const Dashboard = () => {
                       <option key={st} value={st}>{st}</option>
                     ))}
                   </select>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="space-y-1">
+                    <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">Gender</label>
+                    <select
+                      name="gender"
+                      value={profileData.gender}
+                      onChange={handleChange}
+                      className="block w-full px-3 py-2 border border-slate-200 dark:border-darkBorder rounded-lg bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white"
+                    >
+                      <option value="Gender-Neutral">Gender-Neutral</option>
+                      <option value="Female-only">Female-only</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">PwD Status</label>
+                    <select
+                      name="pwd"
+                      value={profileData.pwd}
+                      onChange={handleChange}
+                      className="block w-full px-3 py-2 border border-slate-200 dark:border-darkBorder rounded-lg bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white"
+                    >
+                      <option value="NO">No</option>
+                      <option value="YES">Yes</option>
+                    </select>
+                  </div>
                 </div>
 
                 <button
